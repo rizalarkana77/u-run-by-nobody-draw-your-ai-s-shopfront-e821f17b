@@ -15,15 +15,20 @@ PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 EXPECTED_SIZE = (1024, 1024)  # square shopfront card, checked via IHDR
 
 
-def check(path: Path) -> None:
-    data = path.read_bytes()
-    if len(data) > MAX_BYTES:
-        raise SystemExit(f"entry.png too large: {len(data)} bytes")
+def png_size(data: bytes) -> tuple[int, int]:
+    """Read (width, height) from the IHDR chunk of a PNG byte string."""
     if not data.startswith(PNG_MAGIC):
         raise SystemExit("entry.png is not a PNG")
     if data[12:16] != b"IHDR":
         raise SystemExit("entry.png has no IHDR chunk")
-    width, height = struct.unpack(">II", data[16:24])
+    return struct.unpack(">II", data[16:24])
+
+
+def check(path: Path) -> None:
+    data = path.read_bytes()
+    if len(data) > MAX_BYTES:
+        raise SystemExit(f"entry.png too large: {len(data)} bytes")
+    width, height = png_size(data)
     if (width, height) != EXPECTED_SIZE:
         raise SystemExit(f"entry.png is {width}x{height}, expected 1024x1024")
 
