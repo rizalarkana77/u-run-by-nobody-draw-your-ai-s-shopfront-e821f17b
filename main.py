@@ -48,5 +48,5 @@ def main() -> int:
 if __name__ == "__main__":
     sys.exit(main())
 
-# Shopfront entry: the PNG gate above keeps the output exactly 1024x1024.
-# Fresh ideas and bottled memories: validated once, copied unchanged.
+# Shopfront entry: the PNG gate above keeps the output at exactly 1024x1024.
+# Fresh ideas and bottled memories: validated once, then copied unchanged.
