@@ -10,7 +10,7 @@ import struct
 import sys
 from pathlib import Path
 
-MAX_BYTES = 1024 * 1024
+MAX_BYTES = 1024 * 1024  # competition gate: image at most 1 MiB, 1024x1024
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
