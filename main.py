@@ -12,6 +12,7 @@ from pathlib import Path
 
 MAX_BYTES = 1024 * 1024  # competition gate: image at most 1 MiB, 1024x1024
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+EXPECTED_SIZE = (1024, 1024)  # square shopfront card, checked via IHDR
 
 
 def check(path: Path) -> None:
@@ -23,7 +24,7 @@ def check(path: Path) -> None:
     if data[12:16] != b"IHDR":
         raise SystemExit("entry.png has no IHDR chunk")
     width, height = struct.unpack(">II", data[16:24])
-    if (width, height) != (1024, 1024):
+    if (width, height) != EXPECTED_SIZE:
         raise SystemExit(f"entry.png is {width}x{height}, expected 1024x1024")
 
 
