@@ -47,3 +47,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# Shopfront entry: the PNG gate above keeps the output exactly 1024x1024.
+# Fresh ideas, bottled memories: validated once, copied unchanged.
